@@ -2,6 +2,9 @@
 http://wilsonpage.co.uk/preventing-layout-thrashing/
 https://developers.google.com/web/fundamentals/performance/rendering/avoid-large-complex-layouts-and-layout-thrashing
 ***
+
+![](https://github.com/raf90/knowledge/blob/master/Screen%20Shot%202020-01-26%20at%201.19.22%20PM.png)
+
 Layout Thrashing occurs when JavaScript violently writes, then reads, from the DOM, multiple times causing document reflows.
 ```javascript
 // Read`
