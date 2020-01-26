@@ -1,0 +1,33 @@
+
+http://wilsonpage.co.uk/preventing-layout-thrashing/
+***
+Layout Thrashing occurs when JavaScript violently writes, then reads, from the DOM, multiple times causing document reflows.
+```javascript
+// Read`
+var h1 = element1.clientHeight;
+
+// Write (invalidates layout)
+element1.style.height = (h1 * 2) + 'px';
+
+// Read (triggers layout)
+var h2 = element2.clientHeight;`
+
+// Write (invalidates layout)`
+element2.style.height = (h2 * 2) + 'px';
+
+// Read (triggers layout)
+var h3 = element3.clientHeight;
+
+// Write (invalidates layout)
+element3.style.height = (h3 * 2) + 'px';
+```
+
+When the DOM is written to, layout is 'invalidated', and at some point needs to be reflowed. The browser is lazy and wants to wait until the end of current operation (or frame) to perform this reflow.
+
+Although, if we ask for a geometric value back from the DOM before the current operation (or frame) is complete, we force the browser to perform layout early, this is known as 'forced synchonous layout', and it kills performance!
+
+The side effects of layout thrashing on modern desktop browsers is not always obvious; but has severe consequences on low powered mobile devices.
+
+
+https://pagebuildersandwich.com/increased-plugins-performance-200/
+https://kellegous.com/j/2013/01/26/layout-performance/
