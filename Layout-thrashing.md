@@ -39,6 +39,6 @@ The side effects of layout thrashing on modern desktop browsers is not always ob
 
 Because of this you should always batch your style reads and do them first (where the browser can use the previous frame’s layout values) and then do any writes. 
 
-The browser will only perform forced synchonous layout calls when the DOM styling has been changed before we change a layout value and then try to read a layout property after (like offsetHeight, offsetWidth, getClientRect, etc)
+The browser will only perform forced synchonous layout calls when the DOM styling has been changed (in our javascript, since it runs first) AND then we try to read a layout property after (like offsetHeight, offsetWidth, getClientRect, etc) in our javascript.
 
 If the app will require a lot of layout read/writes, https://www.npmjs.com/package/fastdom will handle batching them as `window.requestAnimationFrame` calls. 
