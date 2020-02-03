@@ -9,6 +9,8 @@ Visibility didn't seem to work, an element that has `visibility: hidden` wasn't 
   <head>
     <style>
       .hidden {
+        /* Using opacity because "visibility: hidden;" is not
+            focusable. */
         opacity: 0;
       }
       .parent {
@@ -16,13 +18,8 @@ Visibility didn't seem to work, an element that has `visibility: hidden` wasn't 
         height: 100px;
         background-color: red;
       }
-      .parent:hover > .hidden {
-        opacity: 1;
-      }
-      .parent:focus > .hidden {
-        opacity: 1;
-      }
-      .hidden:focus { 
+      .parent:hover > .hidden,
+      .hidden:focus {
         opacity: 1;
       }
     </style>
@@ -32,7 +29,7 @@ Visibility didn't seem to work, an element that has `visibility: hidden` wasn't 
   </head>
   <body>
     <button>hey</button>
-    <div class="parent" tabindex="0">
+    <div class="parent">
       <button class="hidden">Click Me!</button>
     </div>
   </body>
